@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ONSCREATION - Simulateur de panier e-commerce -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onscreation | Boutique beauté</title>
+
+  <!-- Polices : Playfair Display (titres) + Quicksand (texte) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="design.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- 1. EN-TÊTE : logo + lien vers le panier -->
+  <header class="site-header">
+    <a class="logo" href="#accueil">🎀 Ons's Creation</a>
+    <a class="cart-toggle" id="cart-toggle" href="#panier">
+      🛍️ Mon panier
+      <span class="cart-count" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- 2. BANNIÈRE : photo + texte (si la photo manque, le fond rose reste) -->
+    <section class="hero" id="accueil">
+      <img class="hero__image" src="images/banniere.jpg" alt="Votre beauté, notre passion" width="1400" height="500" onerror="this.remove()">
+      <div class="hero__content">
+        <p class="hero__script">collection de la saison</p>
+        <h1 class="hero__title">Votre beauté, notre passion</h1>
+        <a class="btn" href="#boutique">Découvrir la boutique</a>
+      </div>
+    </section>
+
+    <!-- 3. CONTENU : la boutique à gauche, le panier à droite -->
+    <div class="layout">
+
+      <!-- 3.1 BOUTIQUE : recherche, filtres, produits -->
+      <section class="shop" id="boutique">
+        <h2 class="section-title">La boutique</h2>
+
+        <div class="filters">
+          <input class="filters__search" type="search" id="search-input" placeholder="🔍 Rechercher un produit..." aria-label="Rechercher un produit">
+
+          <select class="filters__sort" id="sort-select" aria-label="Trier les produits">
+            <option value="default">Trier par défaut</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="name-asc">Nom (A à Z)</option>
+          </select>
+
+          <label class="filters__stock">
+            <input type="checkbox" id="in-stock-only"> Disponibles uniquement
+          </label>
+
+          <button class="btn btn--ghost" id="reset-filters" type="button">Réinitialiser</button>
+        </div>
+
+        <!-- Catégories (data-category est lu par JavaScript) -->
+        <div class="categories" id="category-filters">
+          <button class="chip is-active" type="button" data-category="all">Tout voir</button>
+          <button class="chip" type="button" data-category="soins">Soins</button>
+          <button class="chip" type="button" data-category="maquillage">Maquillage</button>
+          <button class="chip" type="button" data-category="parfums">Parfums</button>
+          <button class="chip" type="button" data-category="accessoires">Accessoires</button>
+        </div>
+
+        <!-- Les cartes produits sont créées par JavaScript -->
+        <p class="results-count" id="results-count" aria-live="polite">0 produit</p>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="empty-message" id="no-results" hidden>Aucun produit trouvé 🔍</p>
+      </section>
+
+      <!-- 3.2 PANIER : toujours visible sur la page -->
+      <aside class="cart-panel" id="panier" aria-labelledby="cart-title">
+        <h2 class="cart-panel__title" id="cart-title">🛍️ Mon panier</h2>
+
+        <p class="empty-message" id="cart-empty">Votre panier est vide 🎀</p>
+
+        <!-- Lignes du panier : créées par JavaScript -->
+        <ul class="cart-list" id="cart-list"></ul>
+
+        <!-- Résumé : caché tant que le panier est vide -->
+        <div class="cart-summary" id="cart-summary" hidden>
+          <p class="cart-summary__line">Articles : <span id="cart-items-count">0</span></p>
+          <p class="cart-summary__line cart-summary__total">Total : <span id="cart-total">0,00 DT</span></p>
+          <button class="btn btn--ghost" id="clear-cart-btn" type="button">Vider le panier</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 4. PIED DE PAGE -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Onscreation · Projet commercial</p>
+  </footer>
+
+  <!-- 5. MODÈLES utilisés par JavaScript (non affichés) -->
+
+  <!-- Modèle : carte produit -->
+  <template id="product-card-template">
+    <article class="product-card" data-id="">
+      <div class="product-card__media">
+        <img class="product-card__image" src="" alt="" loading="lazy" width="400" height="500">
+        <span class="product-card__badge"></span>
+      </div>
+      <div class="product-card__body">
+        <p class="product-card__category"></p>
+        <h3 class="product-card__name"></h3>
+        <div class="product-card__footer">
+          <p class="product-card__price"></p>
+          <button class="btn btn--add" type="button">Ajouter</button>
+        </div>
+        <!-- Visible seulement si le produit est dans le panier -->
+        <button class="btn btn--ghost btn--remove" type="button" hidden>Retirer du panier</button>
+      </div>
+    </article>
+  </template>
+
+  <!-- Modèle : ligne du panier -->
+  <template id="cart-item-template">
+    <li class="cart-item" data-id="">
+      <img class="cart-item__image" src="" alt="" width="80" height="100">
+      <div class="cart-item__info">
+        <h3 class="cart-item__name"></h3>
+        <p class="cart-item__unit-price"></p>
+        <div class="quantity-control">
+          <button class="quantity-btn quantity-btn--decrease" type="button" aria-label="Diminuer la quantité">−</button>
+          <span class="quantity-value">1</span>
+          <button class="quantity-btn quantity-btn--increase" type="button" aria-label="Augmenter la quantité">+</button>
+        </div>
+      </div>
+      <div class="cart-item__side">
+        <p class="cart-item__subtotal"></p>
+        <button class="cart-item__remove" type="button">🗑️ Supprimer</button>
+      </div>
+    </li>
+  </template>
+
+</body>
+</html>
