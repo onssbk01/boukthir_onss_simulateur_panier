@@ -18,9 +18,9 @@ const PLACEHOLDER_IMAGE = "data:image/svg+xml," + encodeURIComponent(
   "<text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🎀</text></svg>"
 );
 
-/* ==========================================================
+/* ========================================================
    2. ÉLÉMENTS DU DOM (on les récupère une seule fois)
-   ========================================================== */
+   ======================================================== */
 const productGrid     = document.getElementById("product-grid");
 const resultsCount    = document.getElementById("results-count");
 const noResults       = document.getElementById("no-results");
